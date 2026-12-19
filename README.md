@@ -1,3 +1,8 @@
+## 🚀 Live Demo
+
+**Try ShopSimilar here:** https://shopsimilar.onrender.com
+
+Explore products and discover similar product recommendations!
 # ShopSimilar: Content-Based Product Recommendation Engine
 
 A small web shop where you can browse products and, on every product page, see
