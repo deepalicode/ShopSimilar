@@ -76,6 +76,7 @@ def create_app(csv_path: Path = DATA_FILE) -> Flask:
 
     return app
 
+app = create_app()
 
 if __name__ == "__main__":
     create_app().run(debug=True)
