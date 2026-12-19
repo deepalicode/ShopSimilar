@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | ShopSimilar{% endblock %}
+
+{% block content %}
+<p class="breadcrumb">
+  <a href="{{ url_for('index') }}">All products</a> ›
+  <a href="{{ url_for('index', category=product.category) }}">{{ product.category }}</a> ›
+  {{ product.name }}
+</p>
+
+<section class="detail">
+  <div class="detail-image">{{ icon_for(product.category) }}</div>
+  <div class="detail-info">
+    <span class="badge">{{ product.category }}</span>
+    <h1>{{ product.name }}</h1>
+    <p class="brand">by {{ product.brand }}</p>
+    <p class="price big">${{ '%.2f'|format(product.price) }}</p>
+    <p>{{ product.description }}</p>
+    <p class="tags">
+      {% for tag in product.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </p>
+  </div>
+</section>
+
+<section class="similar">
+  <h2>Similar products you might like</h2>
+  <p class="muted">Ranked by TF-IDF cosine similarity to <strong>{{ product.name }}</strong>.</p>
+
+  <div class="grid">
+    {% for item in similar %}
+      <a class="card" href="{{ url_for('product_detail', product_id=item.id) }}">
+        <div class="card-image">{{ icon_for(item.category) }}</div>
+        <div class="card-body">
+          <span class="badge">{{ item.category }}</span>
+          <h3>{{ item.name }}</h3>
+          <p class="brand">{{ item.brand }}</p>
+          <p class="price">${{ '%.2f'|format(item.price) }}</p>
+
+          <div class="score" title="Cosine similarity: {{ item.score }}">
+            <div class="score-bar">
+              <div class="score-fill" style="width: {{ (item.score / similar[0].score * 100) | round | int if similar[0].score else 0 }}%"></div>
+            </div>
+            <span class="score-text">Match score {{ '%.2f'|format(item.score) }}</span>
+          </div>
+
+          {% if item.shared_terms %}
+            <p class="why"><strong>Why:</strong> {{ item.shared_terms | join(', ') }}</p>
+          {% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
