@@ -1,0 +1,10 @@
+{# Reusable product card. Expects a variable called `item` (a product dict). #}
+<a class="card" href="{{ url_for('product_detail', product_id=item.id) }}">
+  <div class="card-image">{{ icon_for(item.category) }}</div>
+  <div class="card-body">
+    <span class="badge">{{ item.category }}</span>
+    <h3>{{ item.name }}</h3>
+    <p class="brand">{{ item.brand }}</p>
+    <p class="price">${{ '%.2f'|format(item.price) }}</p>
+  </div>
+</a>

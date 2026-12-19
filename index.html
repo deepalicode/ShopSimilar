@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Browse products | ShopSimilar{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <h1>
+    {% if query or selected_category %}Search results{% else %}All products{% endif %}
+  </h1>
+  <p class="muted">
+    {{ products|length }} product{{ '' if products|length == 1 else 's' }}
+    {% if query %}matching "<strong>{{ query }}</strong>"{% endif %}
+    {% if selected_category %}in <strong>{{ selected_category }}</strong>{% endif %}
+  </p>
+</section>
+
+<nav class="chips" aria-label="Categories">
+  <a class="chip {% if not selected_category %}active{% endif %}" href="{{ url_for('index') }}">All</a>
+  {% for cat in categories %}
+    <a class="chip {% if selected_category == cat %}active{% endif %}"
+       href="{{ url_for('index', category=cat) }}">{{ icon_for(cat) }} {{ cat }}</a>
+  {% endfor %}
+</nav>
+
+{% if products %}
+  <div class="grid">
+    {% for item in products %}
+      {% include "_card.html" %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <p>😕 No products matched your search.</p>
+    <a class="button" href="{{ url_for('index') }}">Clear filters</a>
+  </div>
+{% endif %}
+{% endblock %}

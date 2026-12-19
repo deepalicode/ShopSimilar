@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Not found | ShopSimilar{% endblock %}
+
+{% block content %}
+<div class="empty">
+  <h1>404</h1>
+  <p>Sorry, that page or product doesn't exist.</p>
+  <a class="button" href="{{ url_for('index') }}">Back to all products</a>
+</div>
+{% endblock %}
